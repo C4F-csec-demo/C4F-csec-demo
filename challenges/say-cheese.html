@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Say Cheese</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/x-icon" href="../c4f-logo.png">
+    <style>
+        .getfile {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            background: #eef1f6;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin: 16px 0
+        }
+
+        .getfile-name {
+            font-family: monospace;
+            font-weight: 800;
+            font-size: 1.1rem;
+            flex: 1;
+            min-width: 180px
+        }
+    </style>
+</head>
+
+<body data-challenge="say-cheese">
+    <header>
+        <a href="../index.html"><img src="https://www.code4fun.com.au/app/uploads/2021/08/logo.svg" alt="Code4Fun"></a><span>Cybersecurity</span></header>
+    <main>
+        <section class="card">
+            <h1>Say Cheese</h1>
+            <p>When a phone takes a photo it saves more than the picture. It writes itself a set of notes and tucks them inside the same file: which phone, what time, what the settings were, and often exactly where you were standing.</p>
+            <p>This photo has all of that in it. It also has one note a phone would never write by itself, because a person typed it.</p>
+            <p class="hint">Mission: read the camera's notes and find the one a human wrote.</p>
+            <details>
+                <summary>Stuck? Read this</summary>
+                <p>Drop the photo on the File X-ray and scroll past the picture to the camera's notes.</p>
+                <p>Most of those fields are filled in automatically. Dates, camera model, shutter settings. One of them is a sentence, and sentences do not write themselves.</p>
+            </details>
+        </section>
+
+        <section class="card">
+            <div class="getfile">
+                <span class="getfile-name">birthday.jpg</span>
+                <a class="button" href="../files/birthday.jpg" download>Download the photo</a>
+                <a class="button alt" href="xray.html" target="_blank" rel="noopener">Open the File X-ray</a>
+            </div>
+            <p class="hint">The coordinates in there are real, but they are not the answer. Have a look at where they point anyway.</p>
+        </section>
+
+        <form id="flag" class="card narrow"></form>
+    </main>
+    <script type="module" src="../js/challenge.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Message in a Bottle</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/x-icon" href="../c4f-logo.png">
+    <style>
+        .getfile {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            background: #eef1f6;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin: 16px 0
+        }
+
+        .getfile-name {
+            font-family: monospace;
+            font-weight: 800;
+            font-size: 1.1rem;
+            flex: 1;
+            min-width: 180px
+        }
+    </style>
+</head>
+
+<body data-challenge="bottle">
+    <header>
+        <a href="../index.html"><img src="https://www.code4fun.com.au/app/uploads/2021/08/logo.svg" alt="Code4Fun"></a><span>Cybersecurity</span></header>
+    <main>
+        <section class="card">
+            <h1>Message in a Bottle</h1>
+            <p>This one is a photo of a rock pool. That is not a trick. Open it and you get a photo of a rock pool, and it opens perfectly, every time, on anything.</p>
+            <p>Someone has still managed to hide a message in it.</p>
+            <p class="hint">Mission: find the message. It is not written in the picture, so do not go squinting at the rocks.</p>
+            <details>
+                <summary>Stuck? Read this</summary>
+                <p>A photo file has a bit at the end that means THE END. Every program that opens photos reads up to there and then stops, because why would it keep going?</p>
+                <p>Anything written after that point still travels inside the file. Nothing ever reads it. Except the X-ray, which reads the whole thing.</p>
+            </details>
+        </section>
+
+        <section class="card">
+            <div class="getfile">
+                <span class="getfile-name">rockpool.jpg</span>
+                <a class="button" href="../files/rockpool.jpg" download>Download the photo</a>
+                <a class="button alt" href="xray.html" target="_blank" rel="noopener">Open the File X-ray</a>
+            </div>
+            <p class="hint">The X-ray lists every bit of readable text in the file. Most of it is boring. One bit is not.</p>
+        </section>
+
+        <form id="flag" class="card narrow"></form>
+    </main>
+    <script type="module" src="../js/challenge.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Wrong Label</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/x-icon" href="../c4f-logo.png">
+    <style>
+        .getfile {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            background: #eef1f6;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin: 16px 0
+        }
+
+        .getfile-name {
+            font-family: monospace;
+            font-weight: 800;
+            font-size: 1.1rem;
+            flex: 1;
+            min-width: 180px
+        }
+    </style>
+</head>
+
+<body data-challenge="wrong-label">
+    <header>
+        <a href="../index.html"><img src="https://www.code4fun.com.au/app/uploads/2021/08/logo.svg" alt="Code4Fun"></a><span>Cybersecurity</span></header>
+    <main>
+        <section class="card">
+            <h1>Wrong Label</h1>
+            <p>Someone sent this over as their homework notes. Open it and it is a screen of nonsense, like the file got scrambled on the way.</p>
+            <p>The file is not scrambled. The file is perfectly fine. It is just not what the name says it is.</p>
+            <p class="hint">Mission: work out what this file really is, look at it properly, and find the word.</p>
+            <details>
+                <summary>Stuck? Read this</summary>
+                <p>Every type of file starts with its own few bytes, like a secret handshake, and that part cannot be renamed away. Drop the file on the File X-ray and read the very first line it gives you.</p>
+                <p>Once you know what it really is, the X-ray has a button that will open it properly.</p>
+            </details>
+        </section>
+
+        <section class="card">
+            <div class="getfile">
+                <span class="getfile-name">homework-notes.txt</span>
+                <a class="button" href="../files/homework-notes.txt" download>Download the file</a>
+                <a class="button alt" href="xray.html" target="_blank" rel="noopener">Open the File X-ray</a>
+            </div>
+            <p class="hint">Try opening the file the normal way first. It is worth seeing what it does.</p>
+        </section>
+
+        <form id="flag" class="card narrow"></form>
+    </main>
+    <script type="module" src="../js/challenge.js"></script>
+</body>
+
+</html>

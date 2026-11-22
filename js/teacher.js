@@ -42,14 +42,14 @@ function showLogin(mode) {
               '<button>Create account</button>'
             : '<button>Log in</button>') +
         '<p id="m" class="msg"></p>' +
-        (creating ? '' : '<p class="hint small-print">Forgot your password? Ask an admin (Ben or Grig) to set a new one.</p>') +
+        (creating ? '' : '<p class="hint small-print">Forgot your password? Ask an admin to set a new one.</p>') +
         '</form>';
 }
 
 function showWaitingForApproval() {
     app.innerHTML =
         '<section class="card narrow"><h2>Waiting for approval</h2>' +
-        '<p>Your account is set up. Ask Ben or Grig to approve it, then click Refresh.</p>' +
+        '<p>Your account is set up. Ask an admin to approve it, then click Refresh.</p>' +
         '<button data-action="refresh">Refresh</button>' +
         '<h3>Got an invite code?</h3>' +
         '<form data-form="use-invite" class="row"><input name="invite" maxlength="8" placeholder="Invite code" required autocomplete="off"><button>Use code</button></form>' +

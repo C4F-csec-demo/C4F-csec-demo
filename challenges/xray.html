@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>File X-ray</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../xray.css">
+    <link rel="icon" type="image/x-icon" href="../c4f-logo.png">
+</head>
+
+<body class="xray-mode">
+    <header>
+        <a href="../index.html"><img src="https://www.code4fun.com.au/app/uploads/2021/08/logo.svg" alt="Code4Fun"></a><span>Cybersecurity</span></header>
+
+    <main>
+        <div class="xray-top">
+            <h1><span class="blip"></span>FILE X-RAY</h1>
+            <p class="xray-sub">Drop in a file. Find out what it really is.</p>
+        </div>
+
+        <section id="drop" class="drop" tabindex="0" role="button" aria-label="Choose a file to x-ray">
+            <div class="drop-inner">
+                <div class="drop-icon">&#9113;</div>
+                <p class="drop-main">DROP A FILE HERE</p>
+                <p class="drop-sub">or click to choose one</p>
+            </div>
+            <input id="file" class="file-input" type="file">
+        </section>
+
+        <p class="privacy">Nothing is uploaded. The file is read on this laptop and forgotten when you close the page.</p>
+
+        <section id="scanning" class="panel scanning" hidden>
+            <p class="scan-line">SCANNING<span class="dots"></span></p>
+        </section>
+
+        <div id="results" hidden>
+            <section class="panel">
+                <h2 class="panel-head">[ FILE ]</h2>
+                <p class="filename" id="filename"></p>
+                <p class="filesize" id="filesize"></p>
+            </section>
+
+            <section class="panel">
+                <h2 class="panel-head">[ FIRST BYTES ]</h2>
+                <div id="hexdump" class="hexdump"></div>
+                <p class="verdict" id="verdict"></p>
+                <button id="render" class="xray-button" hidden>Show it as a picture</button>
+                <div id="rendered" class="rendered" hidden>
+                    <img id="rendered-img" alt="the file, shown as a picture">
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2 class="panel-head">[ READABLE TEXT INSIDE ]</h2>
+                <p class="panel-note">Anything in this file that looks like writing, and roughly where it sits.</p>
+                <div id="strings" class="strings"></div>
+                <label class="noise-toggle"><input id="show-noise" type="checkbox"> Show every scrap, including binary noise <span id="noise-count" class="noise-count"></span></label>
+            </section>
+
+            <section id="exif-panel" class="panel">
+                <h2 class="panel-head">[ WHAT THE CAMERA WROTE DOWN ]</h2>
+                <div id="exif" class="facts"></div>
+                <div id="mapwrap" class="mapwrap" hidden>
+                    <a id="maplink" class="maplink" href="#" target="_blank" rel="noopener">OPEN THIS SPOT IN A MAP</a>
+                    <p class="panel-note">Needs internet. Those coordinates came out of the photo itself.</p>
+                </div>
+            </section>
+
+            <button id="again" class="xray-button alt-button">X-ray another file</button>
+        </div>
+    </main>
+
+    <script type="module" src="../js/xray.js"></script>
+</body>
+
+</html>

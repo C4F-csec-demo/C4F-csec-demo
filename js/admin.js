@@ -1,4 +1,4 @@
-// The admin page (admin.html). Only admins (Ben and Grig) can use it.
+// The admin page (admin.html). Only admins can use it.
 //
 // Three tabs, picked by the part of the address after the #:
 //   admin.html#teachers   approve, add and manage teachers (the default)
@@ -12,7 +12,7 @@ import { lessonTable, loadLessons } from './teacher-curriculum.js';
 const app = $('#app');
 let me = null;
 
-// ---------- Loading data ----------
+// Loading data
 
 async function loadEverything() {
     const results = await Promise.all([
@@ -35,7 +35,7 @@ function teacherName(teachers, id) {
     return teacher ? teacher.name : 'Unknown';
 }
 
-// ---------- Teachers tab ----------
+// Teachers tab
 
 function teachersTab(data) {
     const pending = data.teachers.filter(function (t) { return !t.approved; });
@@ -87,7 +87,7 @@ function teachersTab(data) {
     return html;
 }
 
-// ---------- Lessons tab ----------
+// Lessons tab
 
 function lessonsTab(data) {
     const pending = data.lessons.filter(function (l) { return !l.approved; });
@@ -111,7 +111,7 @@ function lessonsTab(data) {
         lessonTable(data.lessons, data.flags, adminButtons) + '</section>';
 }
 
-// ---------- Classes tab ----------
+// Classes tab
 
 function classesTab(data) {
     const approved = data.teachers.filter(function (t) { return t.approved; });
@@ -144,7 +144,7 @@ function classesTab(data) {
         '</section>';
 }
 
-// ---------- Drawing the page ----------
+// Drawing the page
 
 async function render() {
     const data = await loadEverything();
