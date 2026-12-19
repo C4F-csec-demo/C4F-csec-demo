@@ -89,6 +89,15 @@
                 <li><b>Remove:</b> deletes the student and their login completely. This can't be undone.</li>
                 <li><b>Challenges solved:</b> how many challenges they've solved during normal lessons. Hover over the number to see which ones. (Live CTF answers aren't counted here.)</li>
             </ul>
+            <h3>One student's progress</h3>
+            <p>Click a student's name to see their progress. Admins can do this for any class. You'll see:</p>
+            <ul>
+                <li><b>Summary:</b> how many of the class's unlocked challenges they've solved, their average time to solve and tries per solve (compared with the class), what they're still working on, how many answers they've typed, and when they were last active.</li>
+                <li><b>Might need help:</b> challenges they've opened or tried but not solved yet, with their last wrong answer.</li>
+                <li><b>Challenges:</b> every challenge unlocked for the class (plus any others they've opened), with status, tries, time to solve, the class average, when they solved it, and their wrong answers (click to see them).</li>
+            </ul>
+            <p><b>Time to solve</b> is from when they first opened the challenge page (while logged in) to when they got it right. Breaks count too, so a challenge they opened last week and finished today will look slow.</p>
+            <p>Tracking started on 20 Dec 2026. Challenges solved before then show as solved, but without tries or a time. Teachers' answers and Live CTF answers aren't tracked.</p>
         </section>
 
         <section class="card" id="lessons">
@@ -101,28 +110,28 @@
             <p>Students see a lesson <b>from its day onwards</b>. So you can assign next week's lesson today, and students won't see it until next week. The status shows either <span class="pill green">Students can see it</span> or <span class="pill">Unlocks Thu 22 Oct 2026</span>.</p>
             <p>Click <b>Unassign</b> to take a lesson away from the class.</p>
             <h3>What students see</h3>
-            <p>On their page, students see each lesson with an <b>Open challenge</b> button (and an <b>Open resource</b> button if the lesson has a resource link). A challenge page has the challenge and an answer box. When they get it right it says "Correct!" and the lesson gets a <span class="badge">Solved</span> badge.</p>
+            <p>On their page, students see each lesson with an <b>Open challenge</b> button. Advanced challenges have a <span class="pill blue">Advanced</span> label. A challenge page has the challenge and an answer box. When they get it right it says "Correct!" and the lesson gets a <span class="badge">Solved</span> badge.</p>
             <p>You can open any challenge page and check answers yourself while logged in as a teacher. Your answers aren't recorded anywhere.</p>
         </section>
 
         <section class="card" id="curriculum">
             <h2>6. The curriculum and adding lessons</h2>
-            <p>The <b>Curriculum</b> tab on the teacher page lists every lesson, grouped by level, like the Code4Fun curriculum spreadsheets. For each lesson you can see:</p>
+            <p>The <b>Curriculum</b> tab on the teacher page lists every lesson, grouped by level, like the Code4Fun curriculum spreadsheets. A lesson can have several pages, so each lesson is its own coloured block. At the top of each block is the <b>Lesson plan</b> button (one lesson plan per lesson). For each page you can see:</p>
             <ul>
-                <li><b>Resource:</b> a link for the lesson (for example a demo page).</li>
-                <li><b>Lesson plan:</b> a link to the lesson plan document.</li>
+                <li><b>Page:</b> the page's title. Pages starting with <b>(DEMO)</b> are labelled <span class="pill pink">Teacher demo</span>, and pages starting with <b>(ADV)</b> are labelled <span class="pill blue">Advanced</span> (extra challenges for classes with lots of programming experience).</li>
                 <li><b>Challenge:</b> the challenge page students open.</li>
                 <li><b>Flag:</b> the answer to the challenge. It's blurred so it isn't shown by accident on a projector. Click it to show it.</li>
             </ul>
             <h3>Adding a lesson</h3>
             <ol>
-                <li>Fill in the <b>Add a lesson</b> form at the bottom: level, lesson number and title. Links are optional.</li>
+                <li>Fill in the <b>Add a lesson</b> form at the bottom: level, lesson number and title. Start the title with <b>(DEMO)</b> for a teacher demo or <b>(ADV)</b> for an advanced challenge.</li>
+                <li><b>Lesson plan link</b> is optional. There's one per lesson, so you only need it for the first page of a new lesson. If the lesson already has a link, yours isn't saved (ask an admin to change it).</li>
                 <li><b>Challenge id</b> is the file name of the challenge page in the website's <code>challenges</code> folder, without ".html". For example <code>caesar</code> for <code>challenges/caesar.html</code>.</li>
                 <li><b>Flag</b> is the answer. You only need it if the challenge is new. If the challenge already exists, leave it empty.</li>
                 <li>Click <b>Add lesson</b>.</li>
             </ol>
             <p>New lessons show <span class="pill yellow">Waiting for approval</span> until an admin approves them. Until then, only you and the admins can see them, and they can't be assigned to classes. (Lessons added by admins are approved straight away.)</p>
-            <p>Only admins can delete lessons.</p>
+            <p>Only admins can edit or delete lessons.</p>
             <p class="note">Adding a lesson doesn't make a new challenge page. The page itself (the HTML file) has to be added to the website.</p>
         </section>
 
@@ -258,14 +267,16 @@
                 <li><b>Waiting for approval:</b> people who made a teacher account without an invite code. Click <b>Approve</b>, or <b>Reject and delete</b> if you don't know them.</li>
                 <li><b>Add a teacher:</b> type their name and click <b>Make invite code</b>. Give them the code. They go to the Teacher page, click <b>Create account</b>, and type the code. Each code works once. Cancel unused codes you don't need.</li>
                 <li><b>Make admin / Remove admin:</b> admins can use this page.</li>
+                <li><b>Rename:</b> change a teacher's name (for example to fix a typo, or add their surname). You can rename yourself too. The new name shows everywhere, including next to their classes.</li>
                 <li><b>New password:</b> set a new password for a teacher who forgot theirs (8+ characters, not reused from anywhere else).</li>
-                <li><b>Block:</b> stops a teacher using the site until you approve them again. Their classes stay.</li>
                 <li><b>Delete:</b> deletes their login. Their classes stay, so give them to another teacher.</li>
                 <li>You can't change your own account here, so you can't lock yourself out by accident.</li>
             </ul>
             <h3>Lessons tab</h3>
             <ul>
-                <li><b>Approve</b> lessons that teachers added. You can check the links and the flag first.</li>
+                <li><b>Approve</b> lessons that teachers added. You can check the lesson plan link and the flag first.</li>
+                <li><b>Edit</b> a page to change its level, lesson number, title, challenge id or flag. Leave the flag empty to keep the current answer. A new flag changes the answer for every page and Live CTF that uses that challenge.</li>
+                <li><b>Add link / Change link</b> (at the top of each lesson's block) sets the lesson plan link for the whole lesson. Clear it to remove the link.</li>
                 <li><b>Delete</b> any lesson. This also unassigns it from every class. (The challenge page and its answer stay, so other lessons can still use it.)</li>
             </ul>
             <h3>Classes tab</h3>

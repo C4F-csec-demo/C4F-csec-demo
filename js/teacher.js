@@ -5,6 +5,7 @@
 //   teacher.html#classes            list of your classes (the default)
 //   teacher.html#class/12           one class: lessons, students, Live CTF
 //   teacher.html#class/12/new-ctf   setting up a Live CTF for that class
+//   teacher.html#class/12/student/<id>   one student's progress and stats
 //   teacher.html#curriculum         all lessons, and adding new ones
 //
 // Each view lives in its own file and has:
@@ -17,6 +18,7 @@ import { sb, callDb, whoami, signOutAndGo } from './supabase.js';
 import { $, tip, showMessage, onAction, onForm, redrawAfter } from './ui.js';
 import * as classList from './teacher-classes.js';
 import * as classView from './teacher-class.js';
+import * as studentView from './teacher-student.js';
 import * as ctfSetup from './ctf-setup.js';
 import * as curriculum from './teacher-curriculum.js';
 
@@ -134,6 +136,8 @@ async function render() {
     const parts = location.hash.replace('#', '').split('/');
     if (parts[0] === 'class' && parts[2] === 'new-ctf') {
         await ctfSetup.render(app, me, Number(parts[1]));
+    } else if (parts[0] === 'class' && parts[2] === 'student') {
+        await studentView.render(app, me, Number(parts[1]), parts[3]);
     } else if (parts[0] === 'class') {
         await classView.render(app, me, Number(parts[1]));
     } else if (parts[0] === 'curriculum') {

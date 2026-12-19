@@ -8,6 +8,12 @@ import { esc, tip, toast } from './ui.js';
 // Challenge ids in the order the teacher clicked them
 let picked = [];
 
+// An on/off switch for a form (a styled checkbox). The text changes with it
+function hintsSwitch(name) {
+    return '<label class="switch"><input type="checkbox" name="' + name + '">' +
+        '<span class="switch-track"></span><span class="switch-off">Hints off</span><span class="switch-on">Hints on</span></label>';
+}
+
 function radio(name, value, label, help, checked) {
     return '<label class="choice"><input type="radio" name="' + name + '" value="' + value + '"' + (checked ? ' checked' : '') + '>' +
         '<span><b>' + label + '</b><br><span class="hint">' + help + '</span></span></label>';
@@ -81,6 +87,10 @@ export async function render(app, me, classId) {
         radio('naming', 'students', 'Students choose', 'Each team picks its name and colour in the lobby. You can still rename teams and change colours.', false) +
         '</div>' +
 
+        '<h3>6. Hints</h3>' +
+        '<p class="hint">Most challenges have hints that give a lot away, so they\'re off unless you switch them on.</p>' +
+        '<span class="switch-wrap">' + hintsSwitch('hints') + '</span>' +
+
         '<p><button class="pink big">Open the lobby</button></p>' +
         '</form>';
 
@@ -120,6 +130,9 @@ export const forms = {
             sorting: teamsOn ? form.elements.sorting.value : null,
             students_choose_names: teamsOn && form.elements.naming.value === 'students'
         });
+        if (form.elements.hints.checked) {
+            await callDb('ctf_set_hints', { ctf_ref: Number(newId), hints: true });
+        }
         location.href = 'ctf-host.html?id=' + newId;
         return false;
     }
