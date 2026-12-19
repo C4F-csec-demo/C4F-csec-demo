@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>What robots.txt Actually Does</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/x-icon" href="../c4f-logo.png">
+    <style>
+        .robots {
+            background: #1d2340;
+            color: #d8e0f0;
+            border-radius: 12px;
+            padding: 18px 22px;
+            font-family: monospace;
+            font-size: 1.05rem;
+            line-height: 1.9;
+            overflow-x: auto
+        }
+
+        .robots .cmt {
+            color: #7f8bb0
+        }
+
+        .robots .key {
+            color: #7fe3df
+        }
+
+        .robots .hot {
+            color: #ffc82e;
+            font-weight: 800
+        }
+
+        .annot {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 10px 18px;
+            margin: 18px 0
+        }
+
+        .annot dt {
+            font-family: monospace;
+            font-weight: 800;
+            color: #0b7f7b
+        }
+
+        .annot dd {
+            margin: 0
+        }
+
+        .lock {
+            background: #fde0ec;
+            border-left: 4px solid var(--pink);
+            border-radius: 10px;
+            padding: 14px 18px
+        }
+
+        @media (max-width: 600px) {
+            .annot {
+                grid-template-columns: 1fr;
+                gap: 2px 0
+            }
+
+            .annot dd {
+                margin: 0 0 12px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="../index.html"><img src="https://www.code4fun.com.au/app/uploads/2021/08/logo.svg" alt="Code4Fun"></a><span>Cybersecurity</span></header>
+    <main>
+        <section class="card">
+            <h1>What robots.txt actually does</h1>
+            <p>Nearly every website on the internet has a file called <code>robots.txt</code>, and it is always in the same place: straight after the site's address.</p>
+            <p>It is a note to search engines. Here is the one from Patel's Pet Supplies, a shop that does not exist.</p>
+
+            <div class="robots">
+                <span class="cmt"># petsupplies.example/robots.txt</span><br>
+                <span class="key">User-agent:</span> *<br>
+                <span class="key">Disallow:</span> /checkout/<br>
+                <span class="key">Disallow:</span> /cart/<br>
+                <span class="key">Disallow:</span> <span class="hot">/staff-roster/</span><br>
+                <span class="key">Disallow:</span> <span class="hot">/old-site-backup/</span>
+            </div>
+
+            <dl class="annot">
+                <dt>User-agent: *</dt>
+                <dd>Dear every search engine. The star means all of them.</dd>
+                <dt>Disallow: /checkout/</dt>
+                <dd>Please do not put our checkout in your search results. Fair enough, nobody wants to arrive at a shop halfway through buying something.</dd>
+                <dt>Disallow: /staff-roster/</dt>
+                <dd>Please do not list who is working this weekend.</dd>
+                <dt>Disallow: /old-site-backup/</dt>
+                <dd>Please do not list the entire previous version of our website, which we forgot to delete.</dd>
+            </dl>
+        </section>
+
+        <section class="card">
+            <h2>So who can see the staff roster?</h2>
+            <p class="lock"><b>Anybody. Everybody.</b> Nothing here locks a single thing. Every line is a polite request to Google, and a request is all it is. You can type that address into your browser right now and walk straight in.</p>
+            <p>Worse than that: to ask search engines to ignore their secret folders, the shop had to write down a list of their secret folders, and publish it at an address every single person on the internet already knows.</p>
+            <p>This is a real thing that happens to real companies, all the time.</p>
+        </section>
+
+        <section class="card">
+            <h2>Two things to take away</h2>
+            <p><b>Reading one is completely ordinary.</b> It is a public file, published on purpose, at a standard address, meant to be read by anyone who asks for it.</p>
+            <p><b>Never use one as a lock.</b> If something has to stay private it needs a password on it. A note asking people not to look is not security, it is a sign on an unlocked door.</p>
+            <p class="hint">A page with no link to it is not hidden. It is just unadvertised.</p>
+        </section>
+    </main>
+</body>
+
+</html>

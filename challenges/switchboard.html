@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>The Switchboard</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/x-icon" href="../c4f-logo.png">
+    <style>
+        .calls {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: .95rem
+        }
+
+        .calls th {
+            text-align: left;
+            border-bottom: 2px solid #e3e8f0;
+            padding: 8px 10px;
+            color: #5a6485
+        }
+
+        .calls td {
+            border-bottom: 1px solid #eef1f6;
+            padding: 8px 10px;
+            vertical-align: top
+        }
+
+        .calls td.path {
+            font-family: monospace;
+            word-break: break-all
+        }
+
+        .code-pill {
+            display: inline-block;
+            font-family: monospace;
+            font-weight: 800;
+            border-radius: 6px;
+            padding: 2px 9px;
+            white-space: nowrap
+        }
+
+        .code-2 {
+            background: #d8f3e4;
+            color: #0a6b43
+        }
+
+        .code-4 {
+            background: #fde0e6;
+            color: #a3123a
+        }
+
+        .code-x {
+            background: #eef1f6;
+            color: #5a6485
+        }
+
+        .waiting {
+            color: #8a93ad;
+            font-style: italic
+        }
+
+        .families th,
+        .families td {
+            padding: 6px 10px
+        }
+
+        .families {
+            border-collapse: collapse;
+            margin: 10px 0
+        }
+
+        .families td:first-child {
+            font-family: monospace;
+            font-weight: 800
+        }
+    </style>
+</head>
+
+<body data-challenge="switchboard">
+    <header>
+        <a href="../index.html"><img src="https://www.code4fun.com.au/app/uploads/2021/08/logo.svg" alt="Code4Fun"></a><span>Cybersecurity</span></header>
+    <main>
+        <section class="card">
+            <h1>The Switchboard</h1>
+            <p>This page is a demonstration. When it loaded it made six separate calls to the server, one after the other, and wrote down what came back each time.</p>
+            <p>Open DevTools, click <b>Network</b>, tick <b>Disable cache</b>, and reload. Every row in that panel is one of these calls.</p>
+            <table class="families">
+                <tr>
+                    <th>Starts with</th>
+                    <th>Means</th>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Fine, here you go</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>It moved, go there instead</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>You asked wrong</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>The server broke, not your fault</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="card">
+            <h2>What this page asked for</h2>
+            <table class="calls">
+                <thead>
+                    <tr>
+                        <th>It asked for</th>
+                        <th>Answer</th>
+                        <th>Which means</th>
+                    </tr>
+                </thead>
+                <tbody id="calls">
+                    <tr>
+                        <td colspan="3" class="waiting">Calling...</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="hint">Nothing here is broken. A 404 is the server answering you properly. The answer is just no.</p>
+        </section>
+
+        <section class="card">
+            <h2>One more call</h2>
+            <p>This button makes a seventh call. The page will not tell you what came back.</p>
+            <button id="extra">Ask one more thing</button>
+            <p id="extra-msg" class="msg"></p>
+        </section>
+
+        <form id="flag" class="card narrow"></form>
+    </main>
+    <script type="module" src="../js/switchboard.js"></script>
+    <script type="module" src="../js/challenge.js"></script>
+</body>
+
+</html>

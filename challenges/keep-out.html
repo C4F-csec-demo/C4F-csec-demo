@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Keep Out</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/x-icon" href="../c4f-logo.png">
+</head>
+
+<body data-challenge="keep-out">
+    <header>
+        <a href="../index.html"><img src="https://www.code4fun.com.au/app/uploads/2021/08/logo.svg" alt="Code4Fun"></a><span>Cybersecurity</span></header>
+    <main>
+        <section class="card">
+            <h1>Keep Out</h1>
+            <p>Somewhere on this site there is a page that nothing links to. It is not in any menu. You will not find it by clicking around, and you could read every page on the site without ever knowing it was there.</p>
+            <p>This site also politely asked search engines not to list it, which is the problem, because to do that it had to write down the address.</p>
+            <p class="hint">Mission: find the page nobody linked to, and read what is on it.</p>
+            <details>
+                <summary>Stuck? Read this</summary>
+                <p>Nearly every website keeps a file at the same place, with the same name, saying which parts search engines should skip. You have to know its name, and now you do: <code>robots.txt</code>.</p>
+                <p>It lives at the top of the site, not next to this page. Start from the site's home page address and put <code>robots.txt</code> straight after it.</p>
+            </details>
+        </section>
+
+        <section class="card">
+            <h2>Before you ask</h2>
+            <p>Yes, this is allowed. A <code>robots.txt</code> is published on purpose, at a standard address, for anybody to read. Reading one is as ordinary as reading a shop's opening hours off the door.</p>
+            <p>What would not be okay is using one to get into something you were never given access to. On this site, everything in that file is yours to look at.</p>
+        </section>
+
+        <form id="flag" class="card narrow"></form>
+    </main>
+    <script type="module" src="../js/challenge.js"></script>
+</body>
+
+</html>

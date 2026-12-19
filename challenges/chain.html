@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Chain Reaction</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/x-icon" href="../c4f-logo.png">
+    <style>
+        .relay {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding: 30px 10px
+        }
+
+        .node {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            border: 3px solid #cfd7e4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: #cfd7e4
+        }
+
+        .node.lit {
+            border-color: var(--teal);
+            color: var(--teal)
+        }
+
+        .arrow {
+            color: #cfd7e4;
+            font-size: 1.4rem
+        }
+
+        .relay-status {
+            text-align: center;
+            color: #5a6485;
+            font-family: monospace
+        }
+    </style>
+</head>
+
+<body data-challenge="chain">
+    <header>
+        <a href="../index.html"><img src="https://www.code4fun.com.au/app/uploads/2021/08/logo.svg" alt="Code4Fun"></a><span>Cybersecurity</span></header>
+    <main>
+        <section class="card">
+            <h1>Chain Reaction</h1>
+            <p>This page asks the server for one file. That file does not hold the answer. What it holds is the name of the next file, and the page goes and fetches that one too.</p>
+            <p>The second file's name is not written anywhere on this page. It is not in the page's code either. The page only learns it halfway through, and so will you.</p>
+            <p class="hint">Mission: follow the conversation to the end and read the last thing the server said.</p>
+            <details>
+                <summary>Stuck? Read this</summary>
+                <p>Reload with the <b>Network</b> tab open and count the rows. Two of them are files this page asked for on purpose.</p>
+                <p>Click the first one and read its <b>Response</b>. It tells you what comes next. Then find that one in the list and read its response too.</p>
+                <p>You do not need to type the second name anywhere. It is already sitting in the Network tab waiting for you.</p>
+            </details>
+        </section>
+
+        <section class="card">
+            <div class="relay">
+                <div id="node1" class="node">&#9679;</div>
+                <span class="arrow">&rarr;</span>
+                <div id="node2" class="node">&#9679;</div>
+                <span class="arrow">&rarr;</span>
+                <div id="node3" class="node">&#9679;</div>
+            </div>
+            <p id="relay-status" class="relay-status">Starting...</p>
+        </section>
+
+        <form id="flag" class="card narrow"></form>
+    </main>
+    <script type="module" src="../js/chain.js"></script>
+    <script type="module" src="../js/challenge.js"></script>
+</body>
+
+</html>

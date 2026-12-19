@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>The Empty Room</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/x-icon" href="../c4f-logo.png">
+    <style>
+        .room {
+            text-align: center;
+            padding: 48px 20px;
+            color: #8a93ad
+        }
+
+        .room-big {
+            font-size: 2.6rem;
+            margin: 0 0 10px
+        }
+    </style>
+</head>
+
+<body data-challenge="empty-room">
+    <header>
+        <a href="../index.html"><img src="https://www.code4fun.com.au/app/uploads/2021/08/logo.svg" alt="Code4Fun"></a><span>Cybersecurity</span></header>
+    <main>
+        <section class="card">
+            <h1>The Empty Room</h1>
+            <p>There is nothing on this page. Have a look, scroll down, right click and Inspect if you like. The page really is as empty as it looks.</p>
+            <p>It was not empty a second ago. While it was loading, this page had a short conversation with the server and was handed something. Then it put it away without showing you.</p>
+            <p class="hint">Mission: find out what the server sent.</p>
+            <details>
+                <summary>Stuck? Read this</summary>
+                <p>Open DevTools and click the <b>Network</b> tab. Tick <b>Disable cache</b> at the top. Now reload the page and watch the rows appear.</p>
+                <p>You are looking for the row that is not a picture and not a stylesheet. Click it, then click <b>Response</b>.</p>
+            </details>
+        </section>
+
+        <section class="card">
+            <div class="room">
+                <p class="room-big">&#128679;</p>
+                <p>Nothing to see here.</p>
+            </div>
+        </section>
+
+        <form id="flag" class="card narrow"></form>
+    </main>
+    <script type="module" src="../js/empty-room.js"></script>
+    <script type="module" src="../js/challenge.js"></script>
+</body>
+
+</html>
