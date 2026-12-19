@@ -1,0 +1,13 @@
+# robots.txt for the Code4Fun Cybersecurity site
+#
+# This file is a note to search engines. It asks them not to list certain
+# parts of the site. It is a request, not a lock: anybody can read this file,
+# and anybody can visit the folders listed in it.
+#
+# That is the point of Lesson 7, Challenge 2. Do not put anything in a
+# Disallow line that actually needs to stay private.
+
+User-agent: *
+
+Disallow: /C4F-csec-demo/staff-archive/
+Disallow: /C4F-csec-demo/data/
