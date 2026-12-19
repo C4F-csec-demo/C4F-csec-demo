@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Follow the Sign</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../l8.css">
+    <link rel="icon" type="image/x-icon" href="../c4f-logo.png">
+</head>
+
+<body data-challenge="hover">
+    <header>
+        <a href="../index.html"><img src="https://www.code4fun.com.au/app/uploads/2021/08/logo.svg" alt="Code4Fun"></a><span>Cybersecurity</span></header>
+    <main>
+        <section class="card">
+            <h1>Follow the Sign</h1>
+            <p>The words in a link are just words. Somebody typed them, and they can say anything at all. Where the link actually goes is a completely separate thing, and your browser will tell you for free before you commit to anything.</p>
+            <p>Below are eight links. All of them claim to go to Hillview High. Most of them are lying.</p>
+            <p class="hint">Mission: find the links that really do go to the school, and tick those. Do not click anything.</p>
+            <details>
+                <summary>Stuck? Read this</summary>
+                <p>Hover over a link and hold still. Look at the <b>bottom left corner of the window</b>, where your browser prints the real destination.</p>
+                <p>Then read that address carefully. The real site is the last bit before the first single slash. Anything in front of it is decoration, and anyone can add decoration.</p>
+                <p>The school is <code>hillviewhigh.example</code>. Exactly that, nothing bolted on, nothing spelled nearly right.</p>
+            </details>
+        </section>
+
+        <section class="card">
+            <h2>Eight links</h2>
+            <p class="hint">Hover to inspect. Tick the ones that really go to the school.</p>
+            <ul id="links" class="linklist"></ul>
+        </section>
+
+        <section class="card">
+            <h2 id="score-head">Nothing ticked yet</h2>
+            <p id="score" class="hint">Tick every link that genuinely goes to the school, then check.</p>
+            <button id="check">Check my answers</button>
+            <button id="reset" class="alt" hidden>Start again</button>
+            <div id="result-box" hidden>
+                <p class="center"><span id="secret-word" class="code"></span></p>
+            </div>
+        </section>
+
+        <form id="flag" class="card narrow"></form>
+    </main>
+    <script type="module" src="../js/hover.js"></script>
+    <script type="module" src="../js/challenge.js"></script>
+</body>
+
+</html>

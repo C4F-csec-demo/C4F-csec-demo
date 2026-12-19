@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>The Inbox</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../l8.css">
+    <link rel="icon" type="image/x-icon" href="../c4f-logo.png">
+</head>
+
+<body data-challenge="inbox">
+    <header>
+        <a href="../index.html"><img src="https://www.code4fun.com.au/app/uploads/2021/08/logo.svg" alt="Code4Fun"></a><span>Cybersecurity</span></header>
+    <main>
+        <section class="card">
+            <h1>The Inbox</h1>
+            <p>Six messages have landed in Sam's inbox this morning. Some are completely ordinary. Some are trying to take something from Sam.</p>
+            <p class="hint">Mission: mark every message <b>Safe</b> or <b>Scam</b>. Get all six right and you will be given the word.</p>
+            <details>
+                <summary>Stuck? Read this</summary>
+                <p>Read the address properly, the part after the @. That is the only part nobody can fake, because somebody had to buy it.</p>
+                <p>Then ask what the message wants, and how fast it wants it. Real messages are usually boring and in no particular hurry.</p>
+                <p>Careful: not everything here is a scam. Marking all six as scams is its own kind of wrong.</p>
+            </details>
+        </section>
+
+        <div id="messages"></div>
+
+        <section class="card">
+            <h2 id="score-head">Nothing marked yet</h2>
+            <p id="score" class="hint">Mark all six, then check.</p>
+            <button id="check" disabled>Check my answers</button>
+            <button id="reset" class="alt" hidden>Start again</button>
+            <div id="result-box" hidden>
+                <p class="center"><span id="secret-word" class="code"></span></p>
+            </div>
+        </section>
+
+        <form id="flag" class="card narrow"></form>
+    </main>
+    <script type="module" src="../js/inbox.js"></script>
+    <script type="module" src="../js/challenge.js"></script>
+</body>
+
+</html>
