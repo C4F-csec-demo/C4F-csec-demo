@@ -27,13 +27,6 @@ const SHELF = [
     { file: 'rooftop-demo.png', label: 'rooftop (demo)' }
 ];
 
-const EXPLAIN = {
-    plain: 'This is the picture as your eye sees it. If something is hidden in here, it is hidden <b>in the pixels</b>, not stuck on the end of the file. That was last week.',
-    contrast: 'Stretching the shades. If a whole picture only uses shades 11 to 16, your eye calls all of it black. Spread those six shades across the full range from black to white and anything painted in them becomes obvious.',
-    channel: 'Every pixel is three numbers: how much red, how much green, how much blue. Looking at one on its own, stretched out, shows anything written into that colour alone. Your eye can only see all three mixed together.',
-    bit: 'The last bit of a number changes it by one. A blue of 140 against a blue of 141 is the same blue to any eye and any screen. So the bottom bit is free space, and a whole picture fits in it. White here means that bit was a 1.'
-};
-
 const canvas = $('#canvas');
 const ctx = canvas.getContext('2d', { willReadFrequently: true });
 
