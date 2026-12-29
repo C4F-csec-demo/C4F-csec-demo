@@ -4,11 +4,17 @@
 import { sb, callDb, must } from './supabase.js';
 import { esc, tip, toast, todayInSydney, formatDay } from './ui.js';
 
+// An on/off switch for a form (a styled checkbox). The text changes with it
+function hintsSwitch(name) {
+    return '<label class="switch"><input type="checkbox" name="' + name + '">' +
+        '<span class="switch-track"></span><span class="switch-off">Hints off</span><span class="switch-on">Hints on</span></label>';
+}
+
 async function loadClass(classId) {
     const results = await Promise.all([
         sb.from('classes').select('id, name, code, class_teachers(teacher_id, teachers(name))').eq('id', classId).maybeSingle(),
         sb.from('students').select('id, first, last').eq('class_id', classId).order('first').order('last'),
-        sb.from('assignments').select('id, day, lessons(title, level, num)').eq('class_id', classId).order('day', { ascending: false }),
+        sb.from('assignments').select('id, day, show_hints, lessons(title, level, num, challenge)').eq('class_id', classId).order('day', { ascending: false }),
         sb.from('lessons').select('id, level, num, title').eq('approved', true).order('level').order('num'),
         sb.from('solves').select('student_id, challenge, students!inner(class_id)').eq('students.class_id', classId),
         sb.from('ctfs').select('id, title, status, created_at').eq('class_id', classId).order('created_at', { ascending: false })
@@ -73,7 +79,13 @@ function lessonsSection(cls, assignments, lessons) {
         const status = a.day > today
             ? '<span class="pill">Unlocks ' + esc(formatDay(a.day)) + '</span>'
             : '<span class="pill green">Students can see it</span>';
+        const hints = a.lessons.challenge
+            ? '<button type="button" class="switch' + (a.show_hints ? ' on' : '') + '" role="switch" aria-checked="' + a.show_hints + '" ' +
+              'data-action="toggle-hints" data-id="' + a.id + '" data-on="' + a.show_hints + '" title="Click to turn hints ' + (a.show_hints ? 'off' : 'on') + '">' +
+              '<span class="switch-track"></span>' + (a.show_hints ? 'Hints on' : 'Hints off') + '</button>'
+            : '<span class="hint">-</span>';
         return '<tr><td>' + esc(formatDay(a.day)) + '</td><td>' + esc(a.lessons.title) + '</td><td>' + status + '</td>' +
+            '<td>' + hints + '</td>' +
             '<td class="actions"><button class="alt small" data-action="unassign" data-id="' + a.id + '">Unassign</button></td></tr>';
     }).join('');
 
@@ -82,19 +94,23 @@ function lessonsSection(cls, assignments, lessons) {
         '<form data-form="assign" data-class="' + cls.id + '" class="row">' +
         '<select name="lesson" aria-label="Lesson" required>' + options + '</select>' +
         '<input type="date" name="day" value="' + todayInSydney() + '" required aria-label="Day">' +
+        '<span class="switch-wrap">' + hintsSwitch('hints') + ' ' +
+        tip('Most challenges have hints that give a lot away. Leave them off so students work it out themselves. You can turn hints on or off later with the switch next to the lesson.') + '</span>' +
         '<button>Assign</button></form>' +
-        (rows ? '<table>' + rows + '</table>' : '<p class="hint">Nothing assigned yet.</p>') +
+        (rows ? '<table><tr><th>Day</th><th>Lesson</th><th>Status</th><th>Hints ' +
+            tip('Click a switch to turn that lesson\'s hints on or off for this class. Students see the change next time they open or reload the challenge page.') +
+            '</th><th></th></tr>' + rows + '</table>' : '<p class="hint">Nothing assigned yet.</p>') +
         '</section>';
 }
 
-function studentsSection(students, solves) {
+function studentsSection(cls, students, solves) {
     if (!students.length) {
         return '<section class="card"><h2>Students</h2><p class="hint">No students yet. Share the join code above.</p></section>';
     }
     const rows = students.map(function (s) {
         const solved = solves.filter(function (x) { return x.student_id === s.id; }).map(function (x) { return x.challenge; });
         const fullName = s.first + ' ' + s.last;
-        return '<tr><td>' + esc(fullName) + '</td>' +
+        return '<tr><td><a href="#class/' + cls.id + '/student/' + esc(s.id) + '" title="See ' + esc(fullName) + '\'s progress">' + esc(fullName) + '</a></td>' +
             '<td title="' + esc(solved.join(', ')) + '">' + solved.length + '</td>' +
             '<td class="actions">' +
             '<button class="alt small" data-action="rename-student" data-id="' + s.id + '" data-name="' + esc(fullName) + '">Rename</button> ' +
@@ -102,7 +118,8 @@ function studentsSection(students, solves) {
             '<button class="alt small danger" data-action="remove-student" data-id="' + s.id + '" data-name="' + esc(fullName) + '">Remove</button>' +
             '</td></tr>';
     }).join('');
-    return '<section class="card"><h2>Students (' + students.length + ')</h2><table>' +
+    return '<section class="card"><h2>Students (' + students.length + ')</h2>' +
+        '<p class="hint">Click a student\'s name to see which challenges they solved, how many tries and how long each one took.</p><table>' +
         '<tr><th>Name</th><th>Challenges solved ' + tip('Challenges solved during normal lessons. Hover over a number to see which ones.') + '</th><th></th></tr>' +
         rows + '</table></section>';
 }
@@ -118,7 +135,7 @@ export async function render(app, me, classId) {
     app.innerHTML = headerSection(data.cls) +
         liveCtfSection(data.cls, data.ctfs) +
         lessonsSection(data.cls, data.assignments, data.lessons) +
-        studentsSection(data.students, data.solves);
+        studentsSection(data.cls, data.students, data.solves);
 }
 
 export const actions = {
@@ -128,6 +145,11 @@ export const actions = {
             return false;
         }
         must(await sb.from('classes').update({ name: name.trim() }).eq('id', data.id));
+    },
+    'toggle-hints': async function (data) {
+        const turnOn = data.on !== 'true';
+        await callDb('set_assignment_hints', { assignment_ref: Number(data.id), hints: turnOn });
+        toast(turnOn ? 'Hints on for this lesson.' : 'Hints off for this lesson.');
     },
     'unassign': async function (data) {
         must(await sb.from('assignments').delete().eq('id', data.id));
@@ -172,7 +194,8 @@ export const forms = {
         must(await sb.from('assignments').insert({
             class_id: Number(form.dataset.class),
             lesson_id: Number(form.elements.lesson.value),
-            day: form.elements.day.value
+            day: form.elements.day.value,
+            show_hints: form.elements.hints.checked
         }));
     }
 };

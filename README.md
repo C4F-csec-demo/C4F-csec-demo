@@ -9,7 +9,7 @@ A small classroom website for the Code4Fun cybersecurity course. It's a static s
 | `index.html` | Students | Register / log in with class code, name and password |
 | `student.html` | Students | Their assigned lessons, and the Join button for a Live CTF |
 | `teacher.html` | Teachers | Log in, classes, students, assigning lessons, curriculum, setting up a Live CTF |
-| `admin.html` | Admins | Approving teachers, invite codes, approving/deleting lessons, sharing classes |
+| `admin.html` | Admins | Approving teachers, invite codes, approving/editing/deleting lessons, lesson plan links, sharing classes |
 | `ctf-host.html` | Teachers | The Live CTF "big screen" for the projector |
 | `ctf-play.html` | Students | The student's Live CTF screen |
 | `help-teacher.html`, `help-student.html` | Everyone | How to use the site |

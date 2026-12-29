@@ -2,20 +2,26 @@
 // to join a Live CTF when their teacher opens one
 
 import { callDb, whoami, signOutAndGo } from './supabase.js';
-import { $, esc, safeUrl, formatDay, repeat } from './ui.js';
+import { $, esc, formatDay, repeat } from './ui.js';
+
+// Titles starting with "(ADV)" are advanced challenges. The marker is swapped for a blue label
+function lessonTitle(lesson) {
+    const title = String(lesson.title || '');
+    if (/^\(ADV\)/i.test(title)) {
+        return esc(title.replace(/^\(ADV\)\s*/i, '')) + ' <span class="pill blue">Advanced</span>';
+    }
+    return esc(title);
+}
 
 function lessonCard(lesson) {
     let buttons = '';
     if (lesson.challenge) {
         buttons += '<a class="button" href="challenges/' + esc(lesson.challenge) + '.html">Open challenge</a> ';
     }
-    if (safeUrl(lesson.project_url)) {
-        buttons += '<a class="button alt" href="' + esc(safeUrl(lesson.project_url)) + '" target="_blank" rel="noopener">Open resource</a> ';
-    }
     if (lesson.solved) {
         buttons += '<span class="badge">Solved</span>';
     }
-    return '<section class="card"><h2>' + esc(lesson.title) + '</h2>' +
+    return '<section class="card"><h2>' + lessonTitle(lesson) + '</h2>' +
         '<p class="hint">' + esc(formatDay(lesson.day)) + '</p>' + buttons + '</section>';
 }
 

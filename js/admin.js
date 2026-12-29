@@ -2,15 +2,17 @@
 //
 // Three tabs, picked by the part of the address after the #:
 //   admin.html#teachers   approve, add and manage teachers (the default)
-//   admin.html#lessons    approve and delete lessons
+//   admin.html#lessons    approve, edit and delete lessons, and change lesson plan links
 //   admin.html#classes    see every class, share or hand classes over to other teachers
 
 import { sb, callDb, must, whoami, signOutAndGo } from './supabase.js';
 import { $, esc, tip, toast, formatDay, onAction, onForm, redrawAfter } from './ui.js';
-import { lessonTable, loadLessons } from './teacher-curriculum.js';
+import { lessonTable, loadLessons, levelNames, hiddenFlag } from './teacher-curriculum.js';
 
 const app = $('#app');
 let me = null;
+// The data from the last time the page was drawn (the Edit button uses it to fill in the form)
+let lastData = null;
 
 // Loading data
 
@@ -26,7 +28,8 @@ async function loadEverything() {
         invites: must(results[1]),
         classes: must(results[2]),
         lessons: results[3].lessons,
-        flags: results[3].flags
+        flags: results[3].flags,
+        plans: results[3].plans
     };
 }
 
@@ -74,10 +77,11 @@ function teachersTab(data) {
                 return c.class_teachers.some(function (link) { return link.teacher_id === t.id; });
             }).length;
             const isMe = t.id === me.id;
-            const buttons = isMe ? '<span class="hint">This is you</span>' :
+            const renameButton = '<button class="alt small" data-action="rename-teacher" data-id="' + t.id + '" data-name="' + esc(t.name) + '">Rename</button> ';
+            const buttons = isMe ? '<span class="hint">This is you</span> ' + renameButton :
                 '<button class="alt small" data-action="toggle-admin" data-id="' + t.id + '" data-admin="' + t.is_admin + '">' + (t.is_admin ? 'Remove admin' : 'Make admin') + '</button> ' +
+                renameButton +
                 '<button class="alt small" data-action="teacher-password" data-id="' + t.id + '" data-name="' + esc(t.name) + '">New password</button> ' +
-                '<button class="alt small" data-action="unapprove-teacher" data-id="' + t.id + '" data-name="' + esc(t.name) + '">Block</button> ' +
                 '<button class="alt small danger" data-action="delete-teacher" data-id="' + t.id + '" data-name="' + esc(t.name) + '">Delete</button>';
             return '<tr><td><b>' + esc(t.name) + '</b><br><span class="hint">' + esc(t.email) + '</span></td>' +
                 '<td>' + (t.is_admin ? '<span class="pill pink">Admin</span>' : '<span class="pill">Teacher</span>') + '</td>' +
@@ -92,11 +96,12 @@ function teachersTab(data) {
 function lessonsTab(data) {
     const pending = data.lessons.filter(function (l) { return !l.approved; });
 
-    function adminButtons(lesson) {
+    function pageButtons(lesson) {
         let buttons = '';
         if (!lesson.approved) {
             buttons += '<button class="small" data-action="approve-lesson" data-id="' + lesson.id + '">Approve</button> ';
         }
+        buttons += '<button class="alt small" data-action="edit-lesson" data-id="' + lesson.id + '">Edit</button> ';
         buttons += '<button class="alt small danger" data-action="delete-lesson" data-id="' + lesson.id + '" data-title="' + esc(lesson.title) + '">Delete</button>';
         if (lesson.added_by && !lesson.approved) {
             buttons += '<br><span class="hint">Added by ' + esc(teacherName(data.teachers, lesson.added_by)) + '</span>';
@@ -104,11 +109,44 @@ function lessonsTab(data) {
         return buttons;
     }
 
+    function planButton(level, num, url) {
+        return '<button class="alt small" data-action="edit-plan" data-level="' + esc(level) + '" data-num="' + esc(num) + '" data-url="' + esc(url) + '">' +
+            (url ? 'Change link' : 'Add link') + '</button>';
+    }
+
+    const options = { plans: data.plans, pageButtons: pageButtons, planButton: planButton };
+
     return '<section class="card"><h2>Waiting for approval</h2>' +
-        (pending.length ? lessonTable(pending, data.flags, adminButtons) : '<p class="hint">No lessons are waiting.</p>') +
+        (pending.length ? lessonTable(pending, data.flags, options) : '<p class="hint">No lessons are waiting.</p>') +
         '</section>' +
         '<section class="card"><h2>All lessons ' + tip('Deleting a lesson removes it from every class it was assigned to. The challenge page itself is not deleted.') + '</h2>' +
-        lessonTable(data.lessons, data.flags, adminButtons) + '</section>';
+        '<p class="hint">Each lesson has one lesson plan link, shown at the top of its block. Click <b>Edit</b> on a page to change its level, lesson number, title, challenge id or flag.</p>' +
+        lessonTable(data.lessons, data.flags, options) + '</section>' +
+        editDialog(data);
+}
+
+// The pop-up form for editing a page. It's filled in by the edit-lesson action
+function editDialog(data) {
+    return '<dialog id="edit-lesson" class="edit-box">' +
+        '<form data-form="edit-lesson">' +
+        '<h2>Edit page</h2>' +
+        '<input type="hidden" name="id">' +
+        '<div class="grid">' +
+        '<label>Level<input name="level" list="edit-levels" maxlength="60" required></label>' +
+        '<datalist id="edit-levels">' + levelNames(data.lessons).map(function (v) { return '<option value="' + esc(v) + '">'; }).join('') + '</datalist>' +
+        '<label>Lesson number<input name="num" type="number" min="1" required></label>' +
+        '</div>' +
+        '<label>Title ' + tip('Start the title with (DEMO) for a teacher demo, or (ADV) for an advanced challenge.') +
+        '<input name="title" maxlength="120" required></label>' +
+        '<label>Challenge id (optional) ' + tip('The name of the challenge page in the challenges folder, without .html. Leave it empty if this page has no challenge.') +
+        '<input name="challenge" placeholder="inspect-html"></label>' +
+        '<label>New flag (optional) ' + tip('Leave it empty to keep the current answer. If you type a new one, it changes the answer for every page and Live CTF that uses this challenge.') +
+        '<input name="flag" autocomplete="off" placeholder="Leave empty to keep the current answer"></label>' +
+        '<p class="hint small-print" id="edit-current-flag"></p>' +
+        '<p class="msg bad" id="edit-error"></p>' +
+        '<div class="row"><button>Save changes</button>' +
+        '<button type="button" class="alt" data-action="close-edit">Cancel</button></div>' +
+        '</form></dialog>';
 }
 
 // Classes tab
@@ -148,6 +186,7 @@ function classesTab(data) {
 
 async function render() {
     const data = await loadEverything();
+    lastData = data;
     const current = location.hash.replace('#', '') || 'teachers';
     const waitingTeachers = data.teachers.filter(function (t) { return !t.approved; }).length;
     const waitingLessons = data.lessons.filter(function (l) { return !l.approved; }).length;
@@ -173,12 +212,6 @@ const actions = {
     'approve-teacher': function (data) {
         return callDb('admin_update_teacher', { teacher_uuid: data.id, make_approved: true, make_admin: false });
     },
-    'unapprove-teacher': function (data) {
-        if (!confirm('Block ' + data.name + '? They won\'t be able to use the teacher page until you approve them again.')) {
-            return false;
-        }
-        return callDb('admin_update_teacher', { teacher_uuid: data.id, make_approved: false, make_admin: false });
-    },
     'toggle-admin': function (data) {
         const makeAdmin = data.admin !== 'true';
         return callDb('admin_update_teacher', { teacher_uuid: data.id, make_approved: true, make_admin: makeAdmin });
@@ -188,6 +221,14 @@ const actions = {
             return false;
         }
         return callDb('admin_remove_teacher', { teacher_uuid: data.id });
+    },
+    'rename-teacher': async function (data) {
+        const name = prompt('New name for ' + data.name + ':', data.name);
+        if (name === null || name.trim() === data.name) {
+            return false;
+        }
+        await callDb('admin_rename_teacher', { teacher_uuid: data.id, new_name: name });
+        toast('Renamed to ' + name.trim() + '.');
     },
     'teacher-password': async function (data) {
         const password = prompt('Type a new password for ' + data.name + ' (8+ characters).\nDon\'t reuse a password from anywhere else.');
@@ -203,6 +244,38 @@ const actions = {
     },
     'approve-lesson': async function (data) {
         must(await sb.from('lessons').update({ approved: true }).eq('id', data.id));
+    },
+    'edit-lesson': function (data) {
+        const lesson = lastData.lessons.find(function (l) { return String(l.id) === data.id; });
+        if (!lesson) {
+            return false;
+        }
+        const dialog = $('#edit-lesson');
+        const f = dialog.querySelector('form').elements;
+        f.id.value = lesson.id;
+        f.level.value = lesson.level;
+        f.num.value = lesson.num;
+        f.title.value = lesson.title;
+        f.challenge.value = lesson.challenge || '';
+        f.flag.value = '';
+        const flag = lastData.flags[lesson.challenge];
+        $('#edit-current-flag').innerHTML = flag ? 'Current answer: ' + hiddenFlag(flag) : '';
+        $('#edit-error').textContent = '';
+        dialog.showModal();
+        return false;
+    },
+    'close-edit': function () {
+        $('#edit-lesson').close();
+        return false;
+    },
+    'edit-plan': async function (data) {
+        const url = prompt('Lesson plan link for ' + data.level + ', Lesson ' + data.num +
+            '\nEvery page in this lesson uses this link. Leave it empty to remove the link.', data.url);
+        if (url === null) {
+            return false;
+        }
+        await callDb('admin_set_lesson_plan', { lesson_level: data.level, lesson_num: Number(data.num), plan_link: url });
+        toast(url.trim() ? 'Lesson plan link saved.' : 'Lesson plan link removed.');
     },
     'delete-lesson': async function (data) {
         if (!confirm('Delete "' + data.title + '"? It will also be unassigned from every class.')) {
@@ -234,6 +307,25 @@ const forms = {
         const code = await callDb('admin_create_invite', { teacher_name: form.elements.teacher.value });
         alert('Give this invite code to ' + form.elements.teacher.value + ':\n\n' + code +
             '\n\nThey go to the Teacher login page, click "Create account", and type the code in.');
+    },
+    'edit-lesson': async function (form) {
+        const f = form.elements;
+        try {
+            await callDb('admin_edit_lesson', {
+                lesson_ref: Number(f.id.value),
+                lesson_level: f.level.value,
+                lesson_num: Number(f.num.value),
+                lesson_title: f.title.value,
+                challenge_slug: f.challenge.value,
+                challenge_answer: f.flag.value
+            });
+        } catch (err) {
+            // Show the problem inside the pop-up, so it isn't hidden behind it
+            $('#edit-error').textContent = err.message;
+            return false;
+        }
+        $('#edit-lesson').close();
+        toast('Changes saved.');
     },
     'share-class': async function (form) {
         must(await sb.from('class_teachers').insert({ class_id: Number(form.dataset.class), teacher_id: form.elements.teacher.value }));

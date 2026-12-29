@@ -3,6 +3,11 @@
 // Each challenge page has <body data-challenge="caesar"> (its id) and a
 // <form id="flag"> where the answer box goes.
 //
+// Hints aren't written in the page (so students can't find them with Inspect).
+// Pages with hints have an empty <div id="hints"></div>, and this script asks
+// the database for them. Students only get them if their teacher turned hints
+// on for that lesson (or Live CTF). Teachers always get them.
+//
 // Two ways a challenge page can be opened:
 //   Normal (practice):  the answer box is shown and checked on the server.
 //   Inside a Live CTF:  the page is opened with ?mode=ctf. The header and
@@ -37,6 +42,32 @@ function showAnswerBox() {
     };
 }
 
+// Fills in <div id="hints"></div> if the page has one
+async function showHints() {
+    const box = $('#hints');
+    if (!box) {
+        return;
+    }
+    let result = null;
+    try {
+        result = await callDb('challenge_hints', { challenge_slug: challengeId, in_live_ctf: insideLiveCtf });
+    } catch (err) {
+        console.warn('Could not load hints:', err.message);
+        return;
+    }
+    if (!result || result.status === 'none') {
+        box.innerHTML = '';
+    } else if (result.status === 'teacher') {
+        box.innerHTML = '<p class="hints-note teacher">Teacher view: you always see the hints. Students only see them if hints are on for their class.</p>' + result.html;
+    } else if (result.status === 'shown') {
+        box.innerHTML = result.html;
+    } else {
+        box.innerHTML = '<p class="hints-note">' + (insideLiveCtf
+            ? 'No hints in this Live CTF. You\'ve got this!'
+            : 'Hints are turned off for this challenge. Have another go, or ask your teacher if you\'re really stuck.') + '</p>';
+    }
+}
+
 function showLogInFirst() {
     $('#flag').innerHTML =
         '<p><b>Want to check your answer?</b></p>' +
@@ -46,11 +77,22 @@ function showLogInFirst() {
 async function main() {
     if (insideLiveCtf) {
         document.body.classList.add('in-live-ctf');
-        return;
     }
     const session = (await sb.auth.getSession()).data.session;
+    if (insideLiveCtf) {
+        if (session) {
+            showHints();
+        }
+        return;
+    }
     if (session) {
         showAnswerBox();
+        showHints();
+        // Records when a student first opens this page, for their teacher's stats.
+        // Does nothing for teachers. If it fails, the page still works
+        callDb('challenge_opened', { challenge_slug: challengeId }).catch(function (err) {
+            console.warn('Could not record opening this challenge:', err.message);
+        });
     } else {
         showLogInFirst();
     }
