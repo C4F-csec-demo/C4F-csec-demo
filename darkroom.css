@@ -1,0 +1,253 @@
+/* The Darkroom (challenges/darkroom.html). Dark on purpose, like the File
+   X-ray from Lesson 6, but under a red safelight instead of green. Loaded on
+   top of style.css, so only the differences live here. */
+
+body.darkroom {
+    background: #130b10;
+    color: #e4d3d8
+}
+
+body.darkroom header {
+    background: #1d1016;
+    border-bottom-color: #ff6b5e
+}
+
+body.darkroom header span {
+    color: #e4d3d8
+}
+
+.dr-top {
+    margin: 26px 0 18px
+}
+
+.darkroom h1 {
+    font: 800 2.3rem/1.1 ui-monospace, "Courier New", monospace;
+    letter-spacing: .12em;
+    color: #ff8a73;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0
+}
+
+.lamp {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ff6b5e;
+    box-shadow: 0 0 14px #ff6b5e;
+    flex: none
+}
+
+.dr-sub {
+    font-family: ui-monospace, "Courier New", monospace;
+    color: #a4818c;
+    margin: 8px 0 0
+}
+
+.panel {
+    background: #1d1016;
+    border: 2px solid #35202a;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 18px
+}
+
+.panel-head {
+    font: 800 .95rem ui-monospace, "Courier New", monospace;
+    letter-spacing: .16em;
+    color: #ff8a73;
+    margin: 0 0 14px
+}
+
+.panel-note {
+    color: #a4818c;
+    font-size: .92rem;
+    margin: 0 0 12px
+}
+
+/* Picking a picture */
+
+.shelf {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap
+}
+
+.shelf button {
+    font: 700 .92rem ui-monospace, "Courier New", monospace;
+    background: transparent;
+    color: #e4d3d8;
+    border: 2px solid #35202a;
+    border-radius: 10px;
+    padding: 9px 14px;
+    margin: 0;
+    cursor: pointer
+}
+
+.shelf button:hover {
+    border-color: #ff6b5e
+}
+
+.shelf button.on {
+    background: #ff6b5e;
+    border-color: #ff6b5e;
+    color: #2a0d08
+}
+
+.drop {
+    position: relative;
+    border: 2px dashed #35202a;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    color: #a4818c;
+    cursor: pointer;
+    margin-top: 12px
+}
+
+.drop:hover,
+.drop.over {
+    border-color: #ff6b5e
+}
+
+.drop input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    margin: 0;
+    padding: 0;
+    border: 0
+}
+
+/* The modes */
+
+.modes {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px
+}
+
+.modes button {
+    font: 800 .95rem ui-monospace, "Courier New", monospace;
+    background: transparent;
+    color: #e4d3d8;
+    border: 2px solid #35202a;
+    border-radius: 10px;
+    padding: 10px 16px;
+    margin: 0;
+    cursor: pointer
+}
+
+.modes button:hover {
+    border-color: #ff6b5e
+}
+
+.modes button.on {
+    background: #ff6b5e;
+    border-color: #ff6b5e;
+    color: #2a0d08
+}
+
+.stage {
+    background: #0b0609;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center
+}
+
+.stage canvas {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+    image-rendering: pixelated
+}
+
+.controls {
+    margin-top: 14px
+}
+
+.slider-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-family: ui-monospace, "Courier New", monospace;
+    color: #a4818c
+}
+
+.slider-row input[type=range] {
+    flex: 1;
+    min-width: 200px;
+    accent-color: #ff6b5e;
+    margin: 0;
+    padding: 0
+}
+
+.slider-value {
+    min-width: 54px;
+    text-align: right;
+    color: #ffc82e;
+    font-weight: 800
+}
+
+.channel-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px
+}
+
+.channel-row button {
+    font: 800 .92rem ui-monospace, "Courier New", monospace;
+    border-radius: 10px;
+    padding: 9px 18px;
+    margin: 0;
+    cursor: pointer;
+    border: 2px solid #35202a;
+    background: transparent;
+    color: #e4d3d8
+}
+
+.channel-row button.on.red {
+    background: #ff5a5a;
+    border-color: #ff5a5a;
+    color: #2a0808
+}
+
+.channel-row button.on.green {
+    background: #4ade80;
+    border-color: #4ade80;
+    color: #062a12
+}
+
+.channel-row button.on.blue {
+    background: #6aa8ff;
+    border-color: #6aa8ff;
+    color: #04142a
+}
+
+.explain {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border-left: 4px solid #ff6b5e;
+    background: rgba(255, 107, 94, .08);
+    color: #e4d3d8
+}
+
+.explain b {
+    color: #ffc82e
+}
+
+@media (max-width: 600px) {
+    .darkroom h1 {
+        font-size: 1.6rem
+    }
+}

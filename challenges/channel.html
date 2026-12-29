@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Only in Blue</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/x-icon" href="../c4f-logo.png">
+    <style>
+        .plate {
+            background: #eef1f6;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 16px 0;
+            text-align: center
+        }
+
+        .plate img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto
+        }
+
+        .plate-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 14px
+        }
+    </style>
+</head>
+
+<body data-challenge="channel">
+    <header>
+        <a href="../index.html"><img src="https://www.code4fun.com.au/app/uploads/2021/08/logo.svg" alt="Code4Fun"></a><span>Cybersecurity</span></header>
+    <main>
+        <section class="card">
+            <h1>Only in Blue</h1>
+            <p>Every pixel on your screen is three numbers: how much red, how much green, how much blue. Your eye only ever gets them mixed together, so if somebody writes a message into just one of those three, you will never see it.</p>
+            <p>This reef photo looks completely ordinary. Two of its three colours are completely ordinary.</p>
+            <p class="hint">Mission: find the word written into this picture.</p>
+            <details>
+                <summary>Stuck? Read this</summary>
+                <p>Open it in the Darkroom and use <b>Split the colours</b>. That throws away two of the three numbers and shows you the third on its own.</p>
+                <p>Try all three. Two of them will look like an ordinary black and white photo. One of them will not.</p>
+            </details>
+        </section>
+
+        <section class="card">
+            <div class="plate">
+                <img src="../images/reef.png" alt="A warm underwater reef scene">
+                <div class="plate-row">
+                    <a class="button" href="darkroom.html?img=reef.png">Open this in the Darkroom</a>
+                    <a class="button alt" href="../images/reef.png" download>Download the picture</a>
+                </div>
+            </div>
+        </section>
+
+        <form id="flag" class="card narrow"></form>
+    </main>
+    <script type="module" src="../js/challenge.js"></script>
+</body>
+
+</html>

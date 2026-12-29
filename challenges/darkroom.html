@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>The Darkroom</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../darkroom.css">
+    <link rel="icon" type="image/x-icon" href="../c4f-logo.png">
+</head>
+
+<body class="darkroom">
+    <header>
+        <a href="../index.html"><img src="https://www.code4fun.com.au/app/uploads/2021/08/logo.svg" alt="Code4Fun"></a><span>Cybersecurity</span></header>
+
+    <main>
+        <div class="dr-top">
+            <h1><span class="lamp"></span>THE DARKROOM</h1>
+            <p class="dr-sub">Develop a picture until it gives something up.</p>
+        </div>
+
+        <section class="panel">
+            <h2 class="panel-head">[ PICK A PICTURE ]</h2>
+            <div id="shelf" class="shelf"></div>
+            <div id="drop" class="drop">
+                Or drop one of your own here
+                <input id="file" type="file" accept="image/*">
+            </div>
+            <p class="panel-note" style="margin-top:12px">Everything happens on this laptop. No picture is ever uploaded anywhere.</p>
+        </section>
+
+        <section class="panel">
+            <h2 class="panel-head">[ DEVELOP ]</h2>
+            <div class="modes">
+                <button data-mode="plain" class="on">As it comes</button>
+                <button data-mode="contrast">Turn up the contrast</button>
+                <button data-mode="channel">Split the colours</button>
+                <button data-mode="bit">The bottom bit</button>
+            </div>
+
+            <div class="stage">
+                <canvas id="canvas" width="960" height="640"></canvas>
+            </div>
+
+            <div class="controls">
+                <div id="contrast-controls" hidden>
+                    <div class="slider-row">
+                        <span>Contrast</span>
+                        <input id="contrast" type="range" min="1" max="60" value="1">
+                        <span id="contrast-value" class="slider-value">1x</span>
+                    </div>
+                </div>
+
+                <div id="channel-controls" hidden>
+                    <div class="channel-row">
+                        <button data-channel="0" class="red">Red only</button>
+                        <button data-channel="1" class="green">Green only</button>
+                        <button data-channel="2" class="blue on">Blue only</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="explain" class="explain"></div>
+        </section>
+    </main>
+
+    <script type="module" src="../js/darkroom.js"></script>
+</body>
+
+</html>

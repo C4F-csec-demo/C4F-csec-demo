@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>The Bottom Bit</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/x-icon" href="../c4f-logo.png">
+    <style>
+        .plate {
+            background: #eef1f6;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 16px 0;
+            text-align: center
+        }
+
+        .plate img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto
+        }
+
+        .plate-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 14px
+        }
+    </style>
+</head>
+
+<body data-challenge="bottom-bit">
+    <header>
+        <a href="../index.html"><img src="https://www.code4fun.com.au/app/uploads/2021/08/logo.svg" alt="Code4Fun"></a><span>Cybersecurity</span></header>
+    <main>
+        <section class="card">
+            <h1>The Bottom Bit</h1>
+            <p>A blue of 140 and a blue of 141 are the same blue. Not nearly the same: the same, as far as your eye and your screen are concerned. Nobody has ever looked at a photo and spotted a pixel that was one too dark.</p>
+            <p>So the very last bit of every pixel is free space. There are hundreds of thousands of pixels in this picture, which means there are hundreds of thousands of free bits, and a whole second picture fits inside them.</p>
+            <p class="hint">Mission: there is a picture hidden inside this picture. Go and look at it.</p>
+            <details>
+                <summary>Stuck? Read this</summary>
+                <p>Contrast will not help you and neither will splitting the colours, because the change is far too small for either. One in 255 is not a faint difference, it is the smallest difference there is.</p>
+                <p>Open the Darkroom and use <b>The bottom bit</b>. It throws away everything about each pixel except whether its last bit was a 0 or a 1.</p>
+            </details>
+        </section>
+
+        <section class="card">
+            <div class="plate">
+                <img src="../images/static.png" alt="A grainy grey photo">
+                <div class="plate-row">
+                    <a class="button" href="darkroom.html?img=static.png">Open this in the Darkroom</a>
+                    <a class="button alt" href="../images/static.png" download>Download the picture</a>
+                </div>
+            </div>
+        </section>
+
+        <form id="flag" class="card narrow"></form>
+    </main>
+    <script type="module" src="../js/challenge.js"></script>
+</body>
+
+</html>
