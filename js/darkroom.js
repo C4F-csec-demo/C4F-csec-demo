@@ -1,30 +1,19 @@
-// The Darkroom (challenges/darkroom.html)
-//
-// A teaching tool, not a challenge. Four ways of developing a picture:
-//
-//   As it comes          what your eye sees
-//   Turn up the contrast stretches a narrow range of shades across the whole
-//                        scale, so a word painted five shades lighter than a
-//                        black background becomes white on black
-//   Split the colours    shows one colour channel on its own, stretched, so
-//                        something written into the blue alone stands out
-//   The bottom bit       shows only the very last bit of each pixel's value.
-//                        That bit changes a colour by 1 part in 255, so it is
-//                        invisible, which makes it a good place to hide a
-//                        picture inside a picture.
-//
-// Everything runs here in the browser. No picture is uploaded anywhere.
+// The Darkroom. Loads a picture into a canvas and redraws it four ways:
+// unchanged, contrast stretched, one colour channel, or the low bit of one
+// channel. Nothing leaves the browser.
 
 import { $ } from '../js/ui.js';
 
-// Only pictures from this site's own images folder can be loaded by name
+// Only these can be loaded by name, so ?img= can't point at anything else.
 const SHELF = [
     { file: 'cave.png', label: 'cave' },
     { file: 'reef.png', label: 'reef' },
     { file: 'static.png', label: 'static' },
     { file: 'harbour-demo.png', label: 'harbour (demo)' },
     { file: 'forest-demo.png', label: 'forest (demo)' },
-    { file: 'rooftop-demo.png', label: 'rooftop (demo)' }
+    { file: 'rooftop-demo.png', label: 'rooftop (demo)' },
+    { file: 'washedout.png', label: 'washed out (CTF)' },
+    { file: 'lastbit.png', label: 'last bit (CTF)' }
 ];
 
 const canvas = $('#canvas');
@@ -49,14 +38,22 @@ function markShelf(file) {
     }
 }
 
-function loadByName(file) {
-    let allowed = false;
+function onShelf(file) {
     for (let i = 0; i < SHELF.length; i = i + 1) {
         if (SHELF[i].file === file) {
-            allowed = true;
+            return true;
         }
     }
-    if (!allowed) {
+    return false;
+}
+
+function note(text) {
+    $('#pick-note').textContent = text;
+}
+
+function loadByName(file) {
+    if (!onShelf(file)) {
+        note('There is no picture called that on the shelf. Pick one above.');
         return;
     }
 
@@ -64,16 +61,21 @@ function loadByName(file) {
     img.onload = function () {
         source = img;
         markShelf(file);
+        note('Nothing is uploaded. The picture is read on this laptop.');
         render();
+    };
+    img.onerror = function () {
+        note('That picture would not load.');
     };
     img.src = '../images/' + file;
 }
 
-function loadFromDisk(blobFile) {
-    if (!blobFile) {
+function loadFromDisk(chosen) {
+    if (!chosen) {
         return;
     }
-    const url = URL.createObjectURL(blobFile);
+
+    const url = URL.createObjectURL(chosen);
     const img = new Image();
     img.onload = function () {
         source = img;
@@ -84,8 +86,8 @@ function loadFromDisk(blobFile) {
     img.src = url;
 }
 
-// Spread whatever range of values the picture actually uses across 0 to 255,
-// then push it further by the slider amount
+// Map whatever range of values the picture uses onto 0-255, then push harder
+// by the slider amount.
 function stretch(values, amount) {
     let low = 255;
     let high = 0;
@@ -104,11 +106,18 @@ function stretch(values, amount) {
 
     for (let i = 0; i < values.length; i = i + 1) {
         const scaled = ((values[i] - low) / span) * 255;
-        const mid = 128 + (scaled - 128) * amount;
-        out[i] = mid;
+        out[i] = 128 + (scaled - 128) * amount;
     }
 
     return out;
+}
+
+function paintGrey(data, values) {
+    for (let i = 0; i < values.length; i = i + 1) {
+        data[i * 4] = values[i];
+        data[i * 4 + 1] = values[i];
+        data[i * 4 + 2] = values[i];
+    }
 }
 
 function render() {
@@ -129,24 +138,14 @@ function render() {
         for (let i = 0; i < count; i = i + 1) {
             grey[i] = (data[i * 4] * 299 + data[i * 4 + 1] * 587 + data[i * 4 + 2] * 114) / 1000;
         }
-        const lifted = stretch(grey, Number($('#contrast').value));
-        for (let i = 0; i < count; i = i + 1) {
-            data[i * 4] = lifted[i];
-            data[i * 4 + 1] = lifted[i];
-            data[i * 4 + 2] = lifted[i];
-        }
+        paintGrey(data, stretch(grey, Number($('#contrast').value)));
         ctx.putImageData(picture, 0, 0);
     } else if (mode === 'channel') {
         const one = new Uint8ClampedArray(count);
         for (let i = 0; i < count; i = i + 1) {
             one[i] = data[i * 4 + channel];
         }
-        const lifted = stretch(one, 1);
-        for (let i = 0; i < count; i = i + 1) {
-            data[i * 4] = lifted[i];
-            data[i * 4 + 1] = lifted[i];
-            data[i * 4 + 2] = lifted[i];
-        }
+        paintGrey(data, stretch(one, 1));
         ctx.putImageData(picture, 0, 0);
     } else if (mode === 'bit') {
         for (let i = 0; i < count; i = i + 1) {
@@ -158,7 +157,6 @@ function render() {
         ctx.putImageData(picture, 0, 0);
     }
 
-    $('#explain').innerHTML = EXPLAIN[mode];
     $('#contrast-controls').hidden = mode !== 'contrast';
     $('#channel-controls').hidden = mode !== 'channel' && mode !== 'bit';
 }
@@ -234,7 +232,6 @@ function main() {
         }
     });
 
-    // A challenge page can send you here with the right picture already loaded
     const wanted = new URLSearchParams(location.search).get('img');
     loadByName(wanted === null ? SHELF[0].file : wanted);
 }

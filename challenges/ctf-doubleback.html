@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Double Back</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/x-icon" href="../c4f-logo.png">
+</head>
+
+<body data-challenge="ctf-doubleback">
+    <header>
+        <a href="../index.html"><img src="https://www.code4fun.com.au/app/uploads/2021/08/logo.svg" alt="Code4Fun"></a><span>Cybersecurity</span></header>
+    <main>
+        <section class="card">
+            <h1>Double Back</h1>
+            <p>A sign-up form. It is carrying something it does not show you, and what it is carrying has been through a mangle.</p>
+            <p class="hint">Two jobs. Find it, then undo it. The equals signs on the end are a clue about which mangle.</p>
+        </section>
+
+        <section class="card">
+            <form id="signup" style="max-width:420px">
+                <input type="hidden" name="ref" value="d2luZG1pbGw=">
+                <label>Your name<input name="name" autocomplete="off" placeholder="e.g. Alex"></label>
+                <label>Email<input name="email" autocomplete="off" placeholder="you@example.com"></label>
+                <button type="button" id="signup-button">Sign up</button>
+                <p id="signup-msg" class="msg"></p>
+            </form>
+        </section>
+
+        <form id="flag" class="card narrow"></form>
+    </main>
+    <script type="module" src="../js/ctf-doubleback.js"></script>
+    <script type="module" src="../js/challenge.js"></script>
+</body>
+
+</html>

@@ -1,6 +1,4 @@
-/* The Darkroom (challenges/darkroom.html). Dark on purpose, like the File
-   X-ray from Lesson 6, but under a red safelight instead of green. Loaded on
-   top of style.css, so only the differences live here. */
+/* The Darkroom. Sits on top of style.css, so only the differences are here. */
 
 body.darkroom {
     background: #130b10;
@@ -28,15 +26,6 @@ body.darkroom header span {
     align-items: center;
     gap: 14px;
     margin: 0
-}
-
-.lamp {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: #ff6b5e;
-    box-shadow: 0 0 14px #ff6b5e;
-    flex: none
 }
 
 .dr-sub {
@@ -231,19 +220,6 @@ body.darkroom header span {
     background: #6aa8ff;
     border-color: #6aa8ff;
     color: #04142a
-}
-
-.explain {
-    margin-top: 14px;
-    padding: 12px 16px;
-    border-radius: 10px;
-    border-left: 4px solid #ff6b5e;
-    background: rgba(255, 107, 94, .08);
-    color: #e4d3d8
-}
-
-.explain b {
-    color: #ffc82e
 }
 
 @media (max-width: 600px) {

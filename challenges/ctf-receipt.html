@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>The Receipt</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/x-icon" href="../c4f-logo.png">
+</head>
+
+<body data-challenge="ctf-receipt">
+    <header>
+        <a href="../index.html"><img src="https://www.code4fun.com.au/app/uploads/2021/08/logo.svg" alt="Code4Fun"></a><span>Cybersecurity</span></header>
+    <main>
+        <section class="card">
+            <h1>The Receipt</h1>
+            <p>A receipt from the school canteen. Nothing on it is out of the ordinary.</p>
+            <p class="hint">The word is on this page. Not on your screen, but on this page.</p>
+        </section>
+
+        <section class="card">
+            <pre style="font-family:monospace;line-height:1.8;margin:0">HILLVIEW HIGH CANTEEN
+----------------------
+1 x Chicken wrap   5.50
+1 x Juice          2.20
+1 x Apple          0.80
+----------------------
+TOTAL              8.50
+Paid by card
+Served by: Dermot
+</pre>
+            <!-- printed on the back of the docket: rhubarb -->
+        </section>
+
+        <form id="flag" class="card narrow"></form>
+    </main>
+    <script type="module" src="../js/challenge.js"></script>
+</body>
+
+</html>

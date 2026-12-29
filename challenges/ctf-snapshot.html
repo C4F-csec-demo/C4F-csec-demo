@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Snapshot</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/x-icon" href="../c4f-logo.png">
+    <style>
+        .getfile {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            background: #eef1f6;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin: 16px 0
+        }
+
+        .getfile-name {
+            font-family: monospace;
+            font-weight: 800;
+            flex: 1;
+            min-width: 170px
+        }
+    </style>
+</head>
+
+<body data-challenge="ctf-snapshot">
+    <header>
+        <a href="../index.html"><img src="https://www.code4fun.com.au/app/uploads/2021/08/logo.svg" alt="Code4Fun"></a><span>Cybersecurity</span></header>
+    <main>
+        <section class="card">
+            <h1>Snapshot</h1>
+            <p>An ordinary photo of an ordinary sunset. The photographer typed something into it without meaning to show anyone.</p>
+            <p class="hint">Cameras write notes. People sometimes write notes in the notes.</p>
+        </section>
+
+        <section class="card">
+            <div class="getfile">
+                <span class="getfile-name">sunset.jpg</span>
+                <a class="button" href="../files/sunset.jpg" download>Download it</a>
+                <a class="button alt" href="xray.html" target="_blank" rel="noopener">File X-ray</a>
+            </div>
+        </section>
+
+        <form id="flag" class="card narrow"></form>
+    </main>
+    <script type="module" src="../js/challenge.js"></script>
+</body>
+
+</html>

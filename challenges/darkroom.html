@@ -27,7 +27,7 @@
                 Or drop one of your own here
                 <input id="file" type="file" accept="image/*">
             </div>
-            <p class="panel-note" style="margin-top:12px">Everything happens on this laptop. No picture is ever uploaded anywhere.</p>
+            <p id="pick-note" class="panel-note">Nothing is uploaded. The picture is read on this laptop.</p>
         </section>
 
         <section class="panel">
@@ -43,21 +43,19 @@
                 <canvas id="canvas" width="960" height="640"></canvas>
             </div>
 
-            <div class="controls">
-                <div id="contrast-controls" hidden>
-                    <div class="slider-row">
-                        <span>Contrast</span>
-                        <input id="contrast" type="range" min="1" max="60" value="1">
-                        <span id="contrast-value" class="slider-value">1x</span>
-                    </div>
+            <div id="contrast-controls" class="controls" hidden>
+                <div class="slider-row">
+                    <span>Contrast</span>
+                    <input id="contrast" type="range" min="1" max="60" value="1">
+                    <span id="contrast-value" class="slider-value">1x</span>
                 </div>
+            </div>
 
-                <div id="channel-controls" hidden>
-                    <div class="channel-row">
-                        <button data-channel="0" class="red">Red only</button>
-                        <button data-channel="1" class="green">Green only</button>
-                        <button data-channel="2" class="blue on">Blue only</button>
-                    </div>
+            <div id="channel-controls" class="controls" hidden>
+                <div class="channel-row">
+                    <button data-channel="0" class="red">Red only</button>
+                    <button data-channel="1" class="green">Green only</button>
+                    <button data-channel="2" class="blue on">Blue only</button>
                 </div>
             </div>
         </section>
